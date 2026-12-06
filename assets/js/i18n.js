@@ -97,12 +97,27 @@
     }
   }
 
+  var menuOpen = false;
+
+  function applyMenuLabel(lang) {
+    var menu = document.querySelector("[data-menu-toggle]");
+    if (!menu) return;
+    var d = dict(lang);
+    var fallbackOpen = menu.getAttribute("data-label-open");
+    var fallbackClose = menu.getAttribute("data-label-close");
+    var label = menuOpen
+      ? (getLang(d, "menu.close") !== null ? d["menu.close"] : fallbackClose)
+      : (getLang(d, "menu.open") !== null ? d["menu.open"] : fallbackOpen);
+    menu.setAttribute("aria-label", label);
+  }
+
   function setLanguage(lang, persist) {
     if (LANGS.indexOf(lang) === -1 || !window.I18N || !window.I18N[lang]) lang = "en";
     applyText(document, lang);
     applyAttr(document, lang);
     applyHead(lang);
     setPressed(lang);
+    applyMenuLabel(lang);
     if (persist) save(lang);
   }
 
@@ -122,9 +137,9 @@
     var nav = document.getElementById("site-nav");
     if (menu && nav) {
       menu.addEventListener("click", function () {
-        var open = nav.classList.toggle("is-open");
-        menu.setAttribute("aria-expanded", open ? "true" : "false");
-        menu.setAttribute("aria-label", open ? menu.getAttribute("data-label-close") : menu.getAttribute("data-label-open"));
+        menuOpen = nav.classList.toggle("is-open");
+        menu.setAttribute("aria-expanded", menuOpen ? "true" : "false");
+        applyMenuLabel(document.documentElement.getAttribute("lang") || "en");
       });
     }
   }

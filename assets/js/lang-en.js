@@ -9,6 +9,8 @@ window.I18N.en = {
   "nav.activities": "Activities",
   "nav.contact": "Contact",
   "lang.label": "Site language",
+  "menu.open": "Open menu",
+  "menu.close": "Close menu",
   "skip": "Skip to main content",
   "avatar.alt": "Pixel-art avatar of Uldana Konyratbayeva",
 
@@ -49,6 +51,8 @@ window.I18N.en = {
   "edu.lang.kk": "Kazakh — native",
   "edu.lang.ru": "Russian — fluent",
   "edu.lang.en": "English — IELTS 7.0",
+  "edu.extra.h": "Additional training",
+  "edu.extra.t": "Full-stack developer course, 322 hours, ITC Bootcamp.",
   "edu.subj.h": "Subjects",
   "edu.skills.h": "Skills",
 
